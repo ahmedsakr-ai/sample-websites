@@ -6,7 +6,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>زيتون وجمر | كافيه ومخبز - قالب موقع كافيه عربي جاهز</title>
-<meta name="description" content="قالب موقع كافيه ومخبز عربي بالكامل (من اليمين لليسار): قائمة طعام تفاعلية مع بحث، سلة طلبات، حجز طاولة، وضع ليلي، متجاوب مع الموبايل.">
+<meta name="description" content="قالب موقع كافيه ومخبز عربي بالكامل (من اليمين لليسار): قائمة طعام تفاعلية مع بحث، سلة طلبات، طلب وحجز عبر رسالة واتساب جاهزة، وضع ليلي، متجاوب مع الموبايل.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='30' fill='%23e8a33d'/><path d='M20 24h22v12a11 11 0 0 1-22 0z' fill='%232b2118'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -72,6 +72,10 @@ details{background:#fff;border-radius:14px;padding:16px 20px;margin-top:12px}sum
 body.dark{--ink:#f5ece0;--cream:#1c140d;--sand:#2a1e14;--brown:#e8a33d}body.dark .item,body.dark .q,body.dark details,body.dark .drawer,body.dark form,body.dark input,body.dark select{background:#2a1e14;color:#f5ece0}body.dark .btn.dark,body.dark .cartbtn,body.dark .add,body.dark .tab.on{background:#e8a33d;color:#1c140d}body.dark .info,body.dark footer{background:#0f0a06}
 @media(max-width:820px){.gal{grid-template-columns:repeat(2,1fr)}}
 .ok{display:none}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;align-items:center}.chips span{font-size:13px;color:#6b5d50}.chip{padding:6px 14px;border-radius:30px;border:1.5px solid #2b211833;background:transparent;cursor:pointer;font-family:inherit;font-size:13px;color:inherit}.chip.on{background:var(--olive);color:#fff;border-color:var(--olive)}
+.dts{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}.dts em{font-style:normal;font-size:11px;border:1px solid #2b211833;border-radius:20px;padding:1px 8px}
+.item.out{opacity:.55}.add:disabled{background:#8a8077;cursor:not-allowed}.note{font-size:12px;color:#6b5d50;margin-top:6px}.ok a{text-decoration:underline}
+body.dark .chip.on{background:var(--olive);color:#fff}body.dark .note,body.dark .chips span{color:#cdbfae}
 html,body{overflow-x:hidden}.drawer{visibility:hidden}.drawer.open{visibility:visible}.gal div{flex-direction:column;gap:10px;color:#fff;font-weight:600;font-size:15px;background:linear-gradient(135deg,#b5692d,#5b3418)}.gal .g1{background:linear-gradient(135deg,#a8672f,#2b1a0e)}.gal .g2{background:linear-gradient(135deg,#7d8a52,#3d4a22)}.gal .g3{background:linear-gradient(135deg,#e8a33d,#8a5a33)}.gal div{display:flex;align-items:center;justify-content:center}.ic svg{display:block}body.dark header{background:#1c140dee}body.dark .links{background:#1c140d}body.dark .tab{color:#f5ece0}body.dark .ic{background:#3a2a1b}body.dark .cartbtn i{color:#1c140d}.dm{color:inherit}body.dark .links .btn.dark{background:#e8a33d;color:#1c140d}.dm{color:var(--ink)}body.dark .dm{color:#f5ece0;border-color:#f5ece0aa}body.dark .links .btn.dark{transition:none}</style></head>
 <body>
 <a class="skip" href="#menu">انتقل إلى القائمة</a>
@@ -91,11 +95,12 @@ html,body{overflow-x:hidden}.drawer{visibility:hidden}.drawer.open{visibility:vi
 <div class="info"><div class="wrap">
 <div><b><span class="open-badge"></span><span id="openNow">مفتوح اليوم</span></b>يوميًا من ٧ ص إلى ٩ م</div>
 <div><b>موقعنا</b>١٢ شارع الحديقة، بجوار المكتبة القديمة</div>
-<div><b>اطلب مسبقًا</b>استلام خلال ١٠ دقائق: hello@oliveember.example</div></div></div>
+<div><b>اطلب مسبقًا</b>أضف أصنافك إلى السلة وأرسل الطلب في رسالة واتساب</div></div></div>
 
 <section id="menu"><div class="wrap">
 <p class="eyebrow">القائمة</p><h2>طازج كل صباح</h2><p class="lead">اختر القسم أو ابحث بالاسم، ثم أضف إلى السلة. حليب الشوفان واللوز والصويا بدون رسوم إضافية.</p>
 <div class="tools"><div class="tabs" role="tablist" id="tabs" style="margin:0"></div><input class="search" id="q" type="search" placeholder="ابحث في القائمة..." aria-label="بحث"><button class="cartbtn" id="cb">السلة<i id="cn">0</i></button></div>
+<div class="chips" id="chips"><span>تصفية:</span><button class="chip" data-f="veg">نباتي</button><button class="chip" data-f="spicy">حار</button><button class="chip" data-f="nuts">يحتوي مكسرات</button></div>
 <div class="grid" id="menuGrid" style="margin-top:26px"></div><p id="none" class="lead" style="display:none;margin-top:20px">لا توجد نتائج مطابقة.</p></div></section>
 
 <section class="story" id="story"><div class="wrap rv">
@@ -114,7 +119,7 @@ html,body{overflow-x:hidden}.drawer{visibility:hidden}.drawer.open{visibility:vi
 <div class="q"><div class="st">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>"حجزنا الطاولة الخلفية لعيد ميلاد. أجواء دافئة وتوست العجين المخمّر كان رائعًا."</p><small>ليلى، ضيفة مناسبة</small></div></div></div></section>
 
 <section id="faq"><div class="wrap rv"><p class="eyebrow">أسئلة شائعة</p><h2>قبل أن تزورنا</h2>
-<details><summary>هل يوجد توصيل؟</summary><p>نوفر الاستلام من المحل خلال ١٠ دقائق من الطلب. يمكنك إضافة خدمة التوصيل بسهولة بتعديل ملف الإعدادات.</p></details>
+<details><summary>هل يوجد توصيل؟</summary><p>الطلب يفتح رسالة واتساب جاهزة والاستلام من المحل. (مثال تجريبي: صاحب المقهى يحدد خدماته.)</p></details>
 <details><summary>هل المكان مناسب للعائلات؟</summary><p>نعم، لدينا مقاعد للأطفال وشرفة تسمح بالحيوانات الأليفة ومدخل بلا درج.</p></details>
 <details><summary>هل توجد خيارات نباتية؟</summary><p>نعم، علامة "نباتي" تظهر بجانب الأطباق المناسبة، وبدائل الحليب بدون رسوم.</p></details></div></section>
 
@@ -125,20 +130,24 @@ html,body{overflow-x:hidden}.drawer{visibility:hidden}.drawer.open{visibility:vi
 <form id="bf" novalidate class="rv"><div><label for="nm">الاسم</label><input id="nm" required placeholder="اسمك"><div class="err" id="e1"></div></div>
 <div class="row"><div><label for="dt">التاريخ</label><input id="dt" type="date" required><div class="err" id="e2"></div></div><div><label for="tm">الوقت</label><select id="tm"></select></div></div>
 <div><label for="gs">عدد الأشخاص</label><select id="gs"></select></div>
-<button class="btn" type="submit">تأكيد الحجز</button><div class="ok" id="ok" role="status"></div></form></div></section>
+<button class="btn" type="submit">افتح رسالة واتساب بالحجز</button><div class="note">يفتح رسالة جاهزة فقط. لا يتم الحجز حتى ترسلها ويردّ المقهى.</div><div class="ok" id="ok" role="status"></div></form></div></section>
 </main>
 
 <aside class="drawer" id="drawer" aria-label="سلة الطلبات"><button class="close" id="cl" aria-label="إغلاق">×</button><h3>سلة الطلبات</h3><div id="cart"></div>
 <div class="tot"><span>الإجمالي</span><span id="total">٠ ج.م</span></div>
-<form id="of" novalidate><div><label for="on">الاسم</label><input id="on" placeholder="اسمك"></div><div><label for="op">رقم الجوال</label><input id="op" inputmode="tel" placeholder="01xxxxxxxxx"></div><div class="err" id="oe"></div>
-<button class="btn" type="submit">إرسال الطلب</button><div class="ok" id="ook" role="status"></div></form></aside>
+<form id="of" novalidate><div><label for="on">الاسم</label><input id="on" placeholder="اسمك"></div><div class="err" id="oe"></div>
+<button class="btn" type="submit">افتح رسالة واتساب بالطلب</button><div class="note">يفتح رسالة جاهزة فقط. لا يوجد دفع ولا معالجة للطلب هنا.</div><div class="ok" id="ook" role="status"></div></form></aside>
 
 <footer><div class="wrap"><div><h4>زيتون وجمر</h4>قهوة هادئة. خبز طازج. وصحبة طيبة.<br>قالب موقع تجريبي (نشاط تجاري خيالي).</div>
 <div><h4>استكشف</h4><a href="#menu">القائمة</a><a href="#story">قصتنا</a><a href="#book">الحجز</a></div><div><h4>تواصل معنا</h4><a href="mailto:hello@oliveember.example">hello@oliveember.example</a><a href="#">إنستجرام</a></div></div><div class="copy">&copy; ٢٠٢٦ زيتون وجمر. قالب للاستخدام الشخصي والتجاري.</div></footer>
 
 <script>
-const CUR="ج.م",AR=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
-const M={"القهوة": [["لاتيه إمبر", "شوت مزدوج مع حليب مكرمل ولمسة ملح بحري.", 85, "cup", "الأكثر طلبًا"], ["فلات وايت", "رغوة ناعمة فوق ريستريتو مزدوج.", 80, "cup", ""], ["كولد برو", "منقوع ١٨ ساعة ويقدّم على ثلج كبير.", 90, "glass", ""], ["موكا بالهيل", "شوكولاتة داكنة وإسبريسو ورشة هيل.", 95, "cup", ""], ["قهوة مقطرة", "بن مختص يتغير أسبوعيًا.", 95, "cup", ""], ["كورتادو بحليب الشوفان", "إسبريسو وحليب شوفان مبخّر بالتساوي.", 75, "cup", ""]], "المخبوزات": [["كرواسون الفستق", "يُخبز كل صباح وينفد قبل الظهر.", 75, "croissant", "مميز"], ["توست العجين المخمّر", "جبنة فيتا وزيت زيتون وزعتر.", 130, "bread", ""], ["لفة القرفة", "سكر الهيل وزبدة بنية.", 70, "bun", ""], ["فينانسييه اللوز", "زبدة بنية ولوز محمص.", 60, "cake", ""], ["رغيف الحبوب", "رغيف كامل ويُقطّع عند الطلب.", 160, "bread", ""], ["كيكة التمر والجوز", "مع صوص التوفي الدافئ.", 100, "cake", ""]], "الفطور": [["شكشوكة", "بيض مخبوز بصلصة طماطم متبلة مع خبز.", 210, "plate", "نباتي"], ["أفوكادو سماش", "ليمون وفلفل حار وبيض مسلوق.", 195, "plate", ""], ["راب الحلوم", "حلوم مشوي وفلفل محمص ونعناع.", 175, "wrap", ""], ["وعاء الجرانولا", "زبادي يوناني وعسل وفاكهة موسمية.", 150, "bowl", ""], ["ميلت الديك الرومي", "شيدر معتق ومخلل على خبز الجاودار.", 185, "wrap", ""], ["شوربة اليوم", "مع شريحة سميكة من العجين المخمّر.", 140, "bowl", ""]], "المشروبات الباردة": [["ليموناضة بالنعناع", "ليمون طازج ونعناع وثلج.", 70, "glass", ""], ["آيس لاتيه", "إسبريسو وحليب بارد على الثلج.", 85, "glass", ""], ["سموذي المانجو", "مانجو طازجة مع زبادي وعسل.", 90, "glass", "جديد"], ["شاي مثلج بالخوخ", "شاي أسود بنكهة الخوخ.", 65, "glass", ""]]};
+/* ===== الإعدادات: عدّل هذا القسم فقط ===== */
+const SETTINGS={name:"زيتون وجمر",whatsapp:"",currency:"ج.م"};
+/* كل صنف: [الاسم، الوصف، السعر، الأيقونة، شارة (اختياري)، وسوم ["veg","spicy","nuts"]، نفدت (true/false)] */
+const M={"القهوة": [["لاتيه إمبر", "شوت مزدوج مع حليب مكرمل ولمسة ملح بحري.", 85, "cup", "الأكثر طلبًا", [], false], ["فلات وايت", "رغوة ناعمة فوق ريستريتو مزدوج.", 80, "cup", "", [], false], ["كولد برو", "منقوع ١٨ ساعة ويقدّم على ثلج كبير.", 90, "glass", "", [], false], ["موكا بالهيل", "شوكولاتة داكنة وإسبريسو ورشة هيل.", 95, "cup", "", [], false], ["قهوة مقطرة", "بن مختص يتغير أسبوعيًا.", 95, "cup", "", [], false], ["كورتادو بحليب الشوفان", "إسبريسو وحليب شوفان مبخّر بالتساوي.", 75, "cup", "", [], false]], "المخبوزات": [["كرواسون الفستق", "يُخبز كل صباح وينفد قبل الظهر.", 75, "croissant", "مميز", ["nuts"], true], ["توست العجين المخمّر", "جبنة فيتا وزيت زيتون وزعتر.", 130, "bread", "", ["veg"], false], ["لفة القرفة", "سكر الهيل وزبدة بنية.", 70, "bun", "", ["veg"], false], ["فينانسييه اللوز", "زبدة بنية ولوز محمص.", 60, "cake", "", ["nuts"], false], ["رغيف الحبوب", "رغيف كامل ويُقطّع عند الطلب.", 160, "bread", "", [], false], ["كيكة التمر والجوز", "مع صوص التوفي الدافئ.", 100, "cake", "", ["nuts"], false]], "الفطور": [["شكشوكة", "بيض مخبوز بصلصة طماطم متبلة مع خبز.", 210, "plate", "نباتي", ["veg", "spicy"], false], ["أفوكادو سماش", "ليمون وفلفل حار وبيض مسلوق.", 195, "plate", "", ["spicy"], false], ["راب الحلوم", "حلوم مشوي وفلفل محمص ونعناع.", 175, "wrap", "", ["veg"], false], ["وعاء الجرانولا", "زبادي يوناني وعسل وفاكهة موسمية.", 150, "bowl", "", ["veg"], false], ["ميلت الديك الرومي", "شيدر معتق ومخلل على خبز الجاودار.", 185, "wrap", "", [], false], ["شوربة اليوم", "مع شريحة سميكة من العجين المخمّر.", 140, "bowl", "", [], false]], "المشروبات الباردة": [["ليموناضة بالنعناع", "ليمون طازج ونعناع وثلج.", 70, "glass", "", ["veg"], false], ["آيس لاتيه", "إسبريسو وحليب بارد على الثلج.", 85, "glass", "", [], false], ["سموذي المانجو", "مانجو طازجة مع زبادي وعسل.", 90, "glass", "جديد", ["veg"], false], ["شاي مثلج بالخوخ", "شاي أسود بنكهة الخوخ.", 65, "glass", "", ["veg"], false]]};
+/* ===== نهاية الإعدادات ===== */
+const CUR=SETTINGS.currency,AR=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
 const IC={
 cup:'<path d="M8 14h24v10a12 12 0 0 1-24 0z"/><path d="M32 17h4a5 5 0 0 1 0 10h-4"/><path d="M15 6c-2 2 2 3 0 6M22 6c-2 2 2 3 0 6"/>',
 glass:'<path d="M10 8h24l-3 32H13z"/><path d="M12 18h20"/><path d="M26 4l-4 14"/>',
@@ -153,11 +162,14 @@ const ico=k=>`<svg viewBox="0 0 44 44" width="30" height="30" fill="none" stroke
 const GAL=[["cup","قهوة مقطرة"],["croissant","مخبوزات الصباح"],["bread","عجين مخمّر"],["cake","حلويات"],["plate","فطور"],["bowl","أطباق خفيفة"],["glass","مشروبات باردة"],["wrap","راب ولفائف"]];
 const $=id=>document.getElementById(id);let cat=Object.keys(M)[0];
 let cart=JSON.parse(localStorage.getItem("zc")||"{}");
+const flt=new Set(),LB={veg:"نباتي",spicy:"حار",nuts:"مكسرات"};
 function render(){const q=$("q").value.trim();let list=[];
 if(q){Object.values(M).forEach(a=>a.forEach(i=>{if((i[0]+i[1]).includes(q))list.push(i)}))}else list=M[cat];
+list=list.filter(i=>[...flt].every(f=>(i[5]||[]).includes(f)));
 [...$("tabs").children].forEach(b=>b.classList.toggle("on",!q&&b.textContent===cat));
+document.querySelectorAll(".chip").forEach(c=>c.classList.toggle("on",flt.has(c.dataset.f)));
 $("none").style.display=list.length?"none":"block";
-$("menuGrid").innerHTML=list.map(i=>`<div class="item">${i[4]?`<span class="tag">${i[4]}</span>`:""}<div class="ic">${ico(i[3])}</div><h3>${i[0]}</h3><p>${i[1]}</p><span class="price">${AR(i[2])} ${CUR}</span><button class="add" data-n="${i[0]}">+ أضف</button></div>`).join("")}
+$("menuGrid").innerHTML=list.map(i=>`<div class="item${i[6]?" out":""}">${i[4]?`<span class="tag">${i[4]}</span>`:""}<div class="ic">${ico(i[3])}</div><h3>${i[0]}</h3><p>${i[1]}</p>${(i[5]||[]).length?`<div class="dts">${i[5].map(f=>`<em>${LB[f]}</em>`).join("")}</div>`:""}<span class="price">${AR(i[2])} ${CUR}</span>${i[6]?`<button class="add" disabled>نفدت</button>`:`<button class="add" data-n="${i[0]}">+ أضف</button>`}</div>`).join("")}
 Object.keys(M).forEach(c=>{const b=document.createElement("button");b.className="tab";b.textContent=c;b.setAttribute("role","tab");b.onclick=()=>{$("q").value="";cat=c;render()};$("tabs").appendChild(b)});
 $("q").oninput=render;
 const price={};Object.values(M).forEach(a=>a.forEach(i=>price[i[0]]=i[2]));
@@ -166,14 +178,19 @@ function drawCart(){const ks=Object.keys(cart);let t=0,c=0;
 $("cart").innerHTML=ks.length?ks.map(k=>{t+=price[k]*cart[k];c+=cart[k];return`<div class="ci"><span>${k}</span><span><button data-m="${k}">−</button> ${AR(cart[k])} <button data-p="${k}">+</button></span><b>${AR(price[k]*cart[k])}</b></div>`}).join(""):"<p class='lead'>السلة فارغة.</p>";
 $("total").textContent=AR(t)+" "+CUR;$("cn").textContent=AR(c)}
 document.addEventListener("click",e=>{const t=e.target;
+if(t.dataset.f){flt.has(t.dataset.f)?flt.delete(t.dataset.f):flt.add(t.dataset.f);render()}
 if(t.dataset.n){cart[t.dataset.n]=(cart[t.dataset.n]||0)+1;save();t.textContent="✓ تمت الإضافة";setTimeout(()=>t.textContent="+ أضف",900)}
 if(t.dataset.p){cart[t.dataset.p]++;save()}
 if(t.dataset.m){if(--cart[t.dataset.m]<=0)delete cart[t.dataset.m];save()}});
 $("cb").onclick=()=>$("drawer").classList.add("open");$("cl").onclick=()=>$("drawer").classList.remove("open");
-$("of").onsubmit=e=>{e.preventDefault();const n=$("on").value.trim(),p=$("op").value.trim();
-if(!Object.keys(cart).length){$("oe").textContent="السلة فارغة";return}
-if(!n||!/^[0-9٠-٩+ ]{8,15}$/.test(p)){$("oe").textContent="أدخل الاسم ورقم جوال صحيح";return}
-$("oe").textContent="";$("ook").style.display="block";$("ook").textContent=`شكرًا ${n}! تم استلام طلبك وسيكون جاهزًا خلال ١٠ دقائق. (نموذج تجريبي، لا يُرسل شيء.)`;cart={};save()};
+function wa(lines,box,msg){const u="https://wa.me/"+SETTINGS.whatsapp.replace(/\D/g,"")+"?text="+encodeURIComponent(lines.join("\n"));
+box.style.display="block";box.innerHTML="";box.append(msg+" ");const a=document.createElement("a");a.href=u;a.target="_blank";a.rel="noopener";a.textContent="إن لم تفتح الرسالة اضغط هنا";box.append(a);window.open(u,"_blank","noopener")}
+$("of").onsubmit=e=>{e.preventDefault();const n=$("on").value.trim(),ks=Object.keys(cart);
+if(!ks.length){$("oe").textContent="السلة فارغة";return}
+if(!n){$("oe").textContent="أدخل اسمك";return}
+$("oe").textContent="";let t=0;
+const L=["طلب جديد من موقع "+SETTINGS.name,"الاسم: "+n,""].concat(ks.map(k=>{t+=price[k]*cart[k];return"- "+k+" × "+AR(cart[k])+" = "+AR(price[k]*cart[k])+" "+CUR}),["","الإجمالي: "+AR(t)+" "+CUR]);
+wa(L,$("ook"),"فُتحت رسالة واتساب جاهزة. لن يصل شيء إلا بعد أن تضغط إرسال في واتساب.")};
 $("burger").onclick=()=>$("links").classList.toggle("open");
 document.querySelectorAll("#links a").forEach(a=>a.onclick=()=>$("links").classList.remove("open"));
 $("dm").onclick=()=>{document.body.classList.toggle("dark");localStorage.setItem("zd",document.body.classList.contains("dark")?1:"")};
@@ -182,7 +199,7 @@ const tm=$("tm");for(let h=7;h<21;h++)for(const m of["00","30"])tm.add(new Optio
 const gs=$("gs");for(let i=1;i<=8;i++)gs.add(new Option(AR(i)+(i>2&&i<11?" أشخاص":" شخص")));
 const dt=$("dt");dt.min=new Date().toISOString().slice(0,10);
 $("bf").onsubmit=e=>{e.preventDefault();const n=$("nm").value.trim();$("e1").textContent=n?"":"من فضلك أدخل اسمك";$("e2").textContent=dt.value?"":"اختر تاريخًا";
-if(n&&dt.value){const o=$("ok");o.style.display="block";o.textContent=`شكرًا ${n}! تم طلب حجز طاولة لـ ${gs.value} بتاريخ ${dt.value} الساعة ${tm.value}. (نموذج تجريبي، لا يُرسل شيء.)`}};
+if(n&&dt.value)wa(["طلب حجز من موقع "+SETTINGS.name,"الاسم: "+n,"التاريخ: "+dt.value,"الوقت: "+tm.value,"عدد الأشخاص: "+gs.value],$("ok"),"فُتحت رسالة واتساب جاهزة. الحجز لا يتم إلا بعد أن ترسلها ويردّ المقهى.")};
 const h=new Date().getHours();$("openNow").textContent=(h>=7&&h<21)?"مفتوح الآن":"نفتح السابعة صباحًا";
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");x.target.querySelectorAll("[data-count]").forEach(c=>{const t=+c.dataset.count;let v=0;const s=setInterval(()=>{v+=Math.ceil(t/40);if(v>=t){v=t;clearInterval(s)}c.textContent=AR(v)},30)});io.unobserve(x.target)}}),{threshold:.15});
 document.querySelectorAll(".rv").forEach(e=>io.observe(e));
