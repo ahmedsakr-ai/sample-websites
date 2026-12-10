@@ -161,7 +161,7 @@ body.dark .modal .box{background:#2a1e14;color:#f5ece0}body.dark .modal pre{back
 <h3 id="msgt">معاينة الرسالة</h3><p class="sub">هكذا ستصل رسالتك إلى المقهى.</p>
 <pre id="msgbody"></pre>
 <p class="note">رقم واتساب المقهى غير مضبوط في هذا النموذج.</p>
-<button class="btn" type="button" id="msgclose">إغلاق</button></div></div>
+<button class="btn" type="button" id="msgwa">افتح واتساب</button><button class="btn" type="button" id="msgclose">إغلاق</button></div></div>
 <script>
 /* ===== الإعدادات: عدّل هذا القسم فقط ===== */
 const SETTINGS={name:"زيتون وجمر",currency:"ج.م"};
@@ -205,7 +205,7 @@ if(t.dataset.p){cart[t.dataset.p]++;save()}
 if(t.dataset.m){if(--cart[t.dataset.m]<=0)delete cart[t.dataset.m];save()}});
 $("cb").onclick=()=>$("drawer").classList.add("open");$("cl").onclick=()=>$("drawer").classList.remove("open");
 function wa(lines){$("msgbody").textContent=lines.join("\n");$("msg").classList.add("open")}
-$("msgclose").onclick=()=>$("msg").classList.remove("open");
+$("msgclose").onclick=()=>$("msg").classList.remove("open"); $("msgwa").onclick=()=>{const m=$("msgbody").textContent.trim();if(!m)return;window.open("https://wa.me/?text="+encodeURIComponent(m),"_blank","noopener")};
 $("msg").onclick=e=>{if(e.target===$("msg"))$("msg").classList.remove("open")};
 document.addEventListener("keydown",e=>{if(e.key==="Escape")$("msg").classList.remove("open")});
 $("of").onsubmit=e=>{e.preventDefault();const n=$("on").value.trim(),ks=Object.keys(cart);
