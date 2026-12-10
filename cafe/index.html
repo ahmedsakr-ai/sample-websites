@@ -132,7 +132,7 @@ footer a{display:block;margin:6px 0}.copy{text-align:center;margin-top:30px;opac
 
 <aside class="drawer" id="drawer" aria-label="Your order"><button class="x" id="cl" type="button" aria-label="Close order">&#10005;</button><h3>Your order</h3><div id="ocart"></div><div class="tot"><span>Total</span><span id="ototal">$0.00</span></div><label for="oname">Name</label><input id="oname" placeholder="Your name"><button class="btn" id="oprev" type="button">Preview order message</button></aside>
 
-<div class="modal" id="msg" role="dialog" aria-modal="true" aria-labelledby="msgt"><div class="box"><h3 id="msgt">Preview your order message</h3><pre id="msgbody"></pre><p class="note">Demo form: nothing is sent and no payment is taken.</p><button class="btn" type="button" id="msgwa">Open in WhatsApp</button><button class="btn" type="button" id="msgclose">Close</button></div></div>
+<div class="modal" id="msg" role="dialog" aria-modal="true" aria-labelledby="msgt"><div class="box"><h3 id="msgt">Preview your order message</h3><pre id="msgbody"></pre><p class="note">Demo: this opens WhatsApp with your message ready to send. No number is set because Olive &amp; Ember is a fictional business.</p><button class="btn" type="button" id="msgwa">Open in WhatsApp</button><button class="btn" type="button" id="msgclose">Close</button></div></div>
 
 <script>
 const M={Coffee:[["Ember Latte","Double shot, caramelized milk, sea salt.","$4.50","&#9749;","Bestseller"],["Flat White","Silky microfoam over a ristretto double.","$4.20","&#9749;","Bestseller"],["Cold Brew","Steeped 18 hours, served over big ice.","$4.80","&#129482;","Bestseller"],["Cardamom Mocha","Dark chocolate, espresso, a pinch of cardamom.","$5.20","&#9749;"],["Pour Over","Rotating single origin, ask us what's on.","$5.00","&#9749;"],["Oat Cortado","Equal parts espresso and steamed oat milk.","$4.00","&#9749;"]],
@@ -147,7 +147,7 @@ const tm=document.getElementById('tm');for(let h=7;h<21;h++)for(const m of['00',
 const gs=document.getElementById('gs');for(let i=1;i<=8;i++)gs.add(new Option(i+(i>1?' guests':' guest')));
 const dt=document.getElementById('dt');dt.min=new Date().toISOString().slice(0,10);
 document.getElementById('bf').onsubmit=e=>{e.preventDefault();let ok=true;const n=nm.value.trim();e1.textContent=n?'':'Please enter your name';e2.textContent=dt.value?'':'Pick a date';if(!n||!dt.value)ok=false;
-if(ok){const o=document.getElementById('ok');o.style.display='block';o.textContent=`Thanks ${n}! Table for ${gs.value} on ${dt.value} at ${tm.value} is requested. (Demo form, nothing is sent.)`}};
+if(ok){const o=document.getElementById('ok');o.style.display='block';o.textContent=`Thanks ${n}. This is a demo: nothing was booked and nothing was sent. Table for ${gs.value} on ${dt.value} at ${tm.value}.`}};
 const h=new Date().getHours();document.getElementById('openNow').textContent=(h>=7&&h<21)?'Open now':'Opens at 7am';
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');x.target.querySelectorAll('[data-n]').forEach(c=>{const t=+c.dataset.n;let v=0;const s=setInterval(()=>{v+=Math.ceil(t/40);if(v>=t){v=t;clearInterval(s)}c.textContent=v},30)});io.unobserve(x.target)}}),{threshold:.15});
 document.querySelectorAll('.rv').forEach(e=>io.observe(e));
