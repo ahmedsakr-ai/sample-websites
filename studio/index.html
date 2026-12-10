@@ -84,7 +84,7 @@ footer{border-top:1px solid var(--line);padding:36px 0;color:var(--mut);font-siz
 <section class="soft" id="process"><div class="wrap rv"><p class="eyebrow">How it works</p><h2>From idea to live in four steps</h2>
 <div class="steps"><div class="step"><h3>Brief</h3><p>Tell us your goal. We reply within 24 hours with a plan and fixed price.</p></div><div class="step"><h3>Design</h3><p>You see a working preview fast, not a deck of promises.</p></div><div class="step"><h3>Build &amp; test</h3><p>We build, test on phone and desktop, and fix every detail.</p></div><div class="step"><h3>Launch</h3><p>We publish, hand over the files and support you after launch.</p></div></div></div></section>
 
-<section id="work"><div class="wrap"><p class="eyebrow">Selected work</p><h2>Concept projects</h2><p class="lead">Sample designs built to show our style. Open the live demos.</p>
+<section id="work"><div class="wrap"><p class="eyebrow">Selected work</p><h2>Concept projects</h2><p class="lead">Six concept briefs. Two of them are built and live below; the other four are briefs only, with no build behind them.</p>
 <div class="chips" id="chips"></div><div class="work" id="wkgrid"></div></div></section>
 
 <section class="soft" id="pricing"><div class="wrap rv"><p class="eyebrow">Pricing</p><h2>Clear prices. No hidden fees.</h2>
@@ -131,7 +131,7 @@ need:"A venue kept bookings and seat counts in a notebook.",
 built:["Python app with a database behind it","Seats checked and held when a booking is made","Tests for the booking rules"]}];
 const cats=['All','Websites','Videos','Automation','Data'],ch=document.getElementById('chips'),wk=document.getElementById("wkgrid");
 function show(c){[...ch.children].forEach(b=>b.classList.toggle('on',b.textContent===c));
-wk.innerHTML=W.filter(w=>c==='All'||w.cat===c).map(w=>`<article class="w"><div class="th${w.shot?'':' concept'}" style="background:${w.grad}">${w.shot?`<img src="${w.shot}" alt="${w.t} screenshot">`:w.t}</div><div class="tx"><span class="tg">${w.cat}</span><h3>${w.t}</h3><p class="need"><b>What they needed:</b> ${w.need}</p><ul class="built">${w.built.map(x=>`<li>${x}</li>`).join('')}</ul>${w.link?`<a class="wl" href="${w.link}">Open the live demo &rarr;</a>`:`<span class="wl none">Concept only, no public demo</span>`}</div></article>`).join('')}
+wk.innerHTML=W.filter(w=>c==='All'||w.cat===c).map(w=>`<article class="w"><div class="th${w.shot?'':' concept'}" style="background:${w.grad}">${w.shot?`<img src="${w.shot}" alt="${w.t} screenshot">`:w.t}</div><div class="tx"><span class="tg">${w.cat}</span><h3>${w.t}</h3><p class="need"><b>What they needed:</b> ${w.need}</p><ul class="built">${w.built.map(x=>`<li>${x}</li>`).join('')}</ul>${w.link?`<a class="wl" href="${w.link}">Open the live demo &rarr;</a>`:`<span class="wl none">Concept brief. No build yet.</span>`}</div></article>`).join('')}
 cats.forEach(c=>{const b=document.createElement('button');b.className='chip';b.textContent=c;b.onclick=()=>show(c);ch.appendChild(b)});show('All');
 bg.onclick=()=>links.classList.toggle('open');document.querySelectorAll('#links a').forEach(a=>a.onclick=()=>links.classList.remove('open'));
 f.onsubmit=e=>{e.preventDefault();const a=!n.value.trim(),b=!/^\S+@\S+\.\S+$/.test(m.value);e1.textContent=a?'Enter your name':'';e2.textContent=b?'Enter a valid email':'';if(!a&&!b){ok.style.display='block';ok.textContent=`Thanks ${n.value.trim()}! We will reply within 24 hours about "${s.value}", budget ${b.value}, live ${w.value}. (Demo form, nothing is sent.)`}};
