@@ -158,7 +158,7 @@ body.dark .modal .box{background:#2a1e14;color:#f5ece0}body.dark .modal pre{back
 <div><h4>استكشف</h4><a href="#menu">القائمة</a><a href="#story">قصتنا</a><a href="#book">الحجز</a></div><div><h4>تواصل معنا</h4><a href="mailto:hello@zeitounwajamr.example">hello@zeitounwajamr.example</a></div></div><div class="copy">&copy; ٢٠٢٦ زيتون وجمر. نموذج تصميم.</div></footer>
 
 <div class="modal" id="msg" role="dialog" aria-modal="true" aria-labelledby="msgt"><div class="box">
-<h3 id="msgt">معاينة الرسالة</h3><p class="sub">هكذا ستصل رسالتك إلى المقهى.</p>
+<h3 id="msgt">معاينة الرسالة</h3><p class="sub">دي معاينة للرسالة بس. مفيش حاجة هتتبعت من الصفحة دي.</p>
 <pre id="msgbody"></pre>
 <p class="note">عرض توضيحي: الزر بيفتح واتساب والرسالة جاهزة للإرسال. مفيش رقم متسجل لأن Olive &amp; Ember نشاط تجاري خيالي.</p>
 <button class="btn" type="button" id="msgwa">افتح واتساب</button><button class="btn" type="button" id="msgclose">إغلاق</button></div></div>
@@ -230,7 +230,7 @@ const d=+dd.value,m=+dmon.value,y=+dy.value,picked=new Date(y,m-1,d),today=new D
 const okD=picked.getMonth()===m-1&&picked.getDate()===d;
 $("e1").textContent=n?"":"من فضلك أدخل اسمك";
 $("e2").textContent=!okD?"اختر تاريخًا صحيحًا":(picked<today?"اختر تاريخًا اليوم أو بعده":"");
-if(n&&okD&&picked>=today)wa(["طلب حجز من موقع "+SETTINGS.name,"الاسم: "+n,"التاريخ: "+AR(d)+"/"+AR(m)+"/"+AR(y),"الوقت: "+tm.value,"عدد الأشخاص: "+gs.value])};
+if(n&&okD&&picked>=today){$("ok").style.display="block";$("ok").textContent="شكراً "+n+". ده عرض توضيحي: مفيش حجز ومفيش رسالة اتبعتت.";wa(["طلب حجز من موقع "+SETTINGS.name,"الاسم: "+n,"التاريخ: "+AR(d)+"/"+AR(m)+"/"+AR(y),"الوقت: "+tm.value,"عدد الأشخاص: "+gs.value])}};
 const h=new Date().getHours();$("openNow").textContent=(h>=7&&h<21)?"مفتوح الآن":"نفتح السابعة صباحًا";
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");x.target.querySelectorAll("[data-count]").forEach(c=>{const t=+c.dataset.count;let v=0;const s=setInterval(()=>{v+=Math.ceil(t/40);if(v>=t){v=t;clearInterval(s)}c.textContent=AR(v)},30)});io.unobserve(x.target)}}),{threshold:.15});
 document.querySelectorAll(".rv").forEach(e=>io.observe(e));
